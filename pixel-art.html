@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pixel Art — GentMasterPro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .pixel-page { min-height: 100vh; display: flex; flex-direction: column; }
+    .pixel-head {
+      display: flex; align-items: center; gap: 16px;
+      padding: 14px 24px; border-bottom: 1px solid var(--line); background: var(--panel);
+    }
+    .pixel-head h1 { margin: 0; font-family: var(--font-display); font-size: 20px; font-weight: 500; }
+    .pixel-head .back { color: var(--muted); text-decoration: none; font-size: 13px; }
+    .pixel-head .back:hover { color: var(--ink); }
+    .pixel-main {
+      flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 280px;
+      gap: 24px; padding: 24px; align-items: start;
+    }
+    .pixel-stage {
+      display: flex; justify-content: center; align-items: flex-start;
+      padding: 24px; border: 1px solid var(--line); border-radius: 14px;
+      background: #e9e4da;
+    }
+    #pixelCanvas {
+      width: min(100%, 560px); height: auto; aspect-ratio: 1;
+      background: #fff; border-radius: 6px; box-shadow: var(--shadow);
+      image-rendering: pixelated; touch-action: none; cursor: crosshair;
+    }
+    .pixel-panel { display: grid; gap: 16px; }
+    .pixel-card { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); padding: 14px; }
+    .pixel-card h2 { margin: 0 0 10px; font-size: 10.5px; letter-spacing: 0.11em; text-transform: uppercase; color: var(--muted); }
+    .pixel-tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+    .pixel-tool {
+      height: 34px; border: 1px solid var(--line); border-radius: 7px;
+      background: var(--paper); font-size: 12px; color: var(--muted);
+    }
+    .pixel-tool.active { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .pixel-swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
+    .pixel-swatches button { aspect-ratio: 1; border-radius: 6px; border: 1px solid rgba(31,29,26,.12); padding: 0; }
+    .pixel-color { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 12px; color: var(--muted); }
+    .pixel-color input[type="color"] { width: 42px; height: 30px; border: 1px solid var(--line); border-radius: 6px; background: none; padding: 2px; }
+    .pixel-actions { display: grid; gap: 6px; }
+    .pixel-hint { font-size: 11.5px; color: var(--faint); line-height: 1.5; margin: 10px 0 0; }
+    @media (max-width: 860px) {
+      .pixel-main { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="pixel-page">
+  <header class="pixel-head">
+    <a class="back" href="index.html">← Volver al estudio</a>
+    <h1>Pixel Art</h1>
+  </header>
+
+  <main class="pixel-main">
+    <div class="pixel-stage">
+      <canvas id="pixelCanvas" width="512" height="512" aria-label="Lienzo pixel art de 32 por 32"></canvas>
+    </div>
+
+    <aside class="pixel-panel">
+      <section class="pixel-card">
+        <h2>Herramientas</h2>
+        <div class="pixel-tools">
+          <button class="pixel-tool active" data-tool="pencil" type="button">Lápiz</button>
+          <button class="pixel-tool" data-tool="eraser" type="button">Goma</button>
+          <button class="pixel-tool" data-tool="fill" type="button">Relleno</button>
+        </div>
+        <div class="pixel-color">
+          <input id="pixelColor" type="color" value="#E4472B">
+          <span id="pixelColorLabel">#E4472B</span>
+        </div>
+      </section>
+
+      <section class="pixel-card">
+        <h2>Paleta</h2>
+        <div class="pixel-swatches" id="pixelPalette"></div>
+      </section>
+
+      <section class="pixel-card">
+        <h2>Lienzo</h2>
+        <div class="pixel-actions">
+          <button class="btn tiny" id="toggleGrid" type="button">Ocultar cuadrícula</button>
+          <button class="btn tiny danger" id="clearCanvas" type="button">Limpiar lienzo</button>
+          <button class="btn primary small" id="exportPng" type="button">Exportar PNG</button>
+        </div>
+        <p class="pixel-hint">32 × 32 píxeles. Arrastra para dibujar; usa el relleno para áreas cerradas. Se exporta a 512 × 512.</p>
+      </section>
+    </aside>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/pixel-art.js"></script>
+</body>
+</html>
